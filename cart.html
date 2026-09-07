@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cart - ElectroMart</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .cart-section {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .cart-section h1 {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .cart-box {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .cart-product {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            padding: 20px;
+        }
+
+        .cart-product img {
+            width: 250px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .product-info {
+            text-align: left;
+            flex: 1;
+        }
+
+        .product-info h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .product-info p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .total-box {
+            border-top: 2px solid #ddd;
+            margin-top: 20px;
+            padding-top: 25px;
+            text-align: right;
+        }
+
+        .total-box h2 {
+            font-size: 30px;
+            color: #0879d1;
+        }
+
+        .checkout-btn {
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: #0879d1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .checkout-btn:hover {
+            background: #055a9e;
+        }
+
+        @media (max-width: 700px) {
+
+            .cart-product {
+                flex-direction: column;
+            }
+
+            .cart-product img {
+                width: 100%;
+                height: 250px;
+            }
+
+            .product-info {
+                text-align: center;
+            }
+
+            .total-box {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<header>
+
+    <div class="logo">
+        ⚡ ELECTROMART
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="cart.html">Cart 🛒</a>
+    </nav>
+
+</header>
+
+
+<section class="cart-section">
+
+    <h1>SHOPPING CART 🛒</h1>
+
+    <div class="cart-box">
+
+        <div class="cart-product">
+
+            <img id="cartImage" src="" alt="Product">
+
+            <div class="product-info">
+
+                <h2 id="productName">
+                    Product
+                </h2>
+
+                <p>
+                    Price:
+                    ₹<span id="price">0</span>
+                </p>
+
+                <p>
+                    Quantity:
+                    <span id="quantity">1</span>
+                </p>
+
+                <p>
+                    <b>Selected Product</b>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="total-box">
+
+            <h2>
+                Total:
+                ₹<span id="total">0</span>
+            </h2>
+
+            <button
+                class="checkout-btn"
+                onclick="proceedToCustomer()">
+
+                PROCEED TO CUSTOMER DETAILS
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+    // Get product information from Local Storage
+
+    let product =
+        localStorage.getItem("product") || "Laptop";
+
+    let price =
+        Number(localStorage.getItem("price")) || 55000;
+
+    let quantity =
+        Number(localStorage.getItem("quantity")) || 1;
+
+    let image =
+        localStorage.getItem("image");
+
+
+    // Display product image
+
+    if (image) {
+
+        document.getElementById("cartImage").src = image;
+
+    }
+
+
+    // Display product name
+
+    document.getElementById("productName").innerText =
+        product;
+
+
+    // Display price
+
+    document.getElementById("price").innerText =
+        price.toLocaleString("en-IN");
+
+
+    // Display quantity
+
+    document.getElementById("quantity").innerText =
+        quantity;
+
+
+    // Calculate total
+
+    let total = price * quantity;
+
+
+    // Display total
+
+    document.getElementById("total").innerText =
+        total.toLocaleString("en-IN");
+
+
+    // Save total
+
+    localStorage.setItem("total", total);
+
+
+    // Go to Customer Details
+
+    function proceedToCustomer() {
+
+        window.location.href =
+            "customer-details.html";
+
+    }
+
+</script>
+
+</body>
+
+</html>

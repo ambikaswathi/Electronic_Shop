@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmation - ElectroMart</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .confirmation-section {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .confirmation-box {
+            width: 600px;
+            background: white;
+            padding: 45px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .success-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        .confirmation-box h1 {
+            color: #0879d1;
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .confirmation-box h2 {
+            font-size: 25px;
+            margin: 15px 0;
+        }
+
+        .confirmation-box p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .order-details {
+            background: #f5f8fb;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .order-details p {
+            margin: 12px 0;
+        }
+
+        .home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: #0879d1;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .home-btn:hover {
+            background: #055a9e;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header>
+
+    <div class="logo">
+        ⚡ ELECTROMART
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="cart.html">Cart 🛒</a>
+    </nav>
+
+</header>
+
+
+<section class="confirmation-section">
+
+    <div class="confirmation-box">
+
+        <div class="success-icon">
+            ✅
+        </div>
+
+        <h1>
+            ORDER CONFIRMED!
+        </h1>
+
+        <h2>
+            Thank You for Your Order 🎉
+        </h2>
+
+        <p>
+            Your order has been successfully placed.
+        </p>
+
+
+        <div class="order-details">
+
+            <p>
+                <b>Order ID:</b>
+                <span id="orderId"></span>
+            </p>
+
+            <p>
+                <b>Product:</b>
+                <span id="productName"></span>
+            </p>
+
+            <p>
+                <b>Quantity:</b>
+                <span id="quantity"></span>
+            </p>
+
+            <p>
+                <b>Total Amount:</b>
+                ₹<span id="total"></span>
+            </p>
+
+            <p>
+                <b>Customer Name:</b>
+                <span id="customerName"></span>
+            </p>
+
+        </div>
+
+
+        <p>
+            Your order will be processed soon.
+        </p>
+
+
+        <a href="index.html" class="home-btn">
+            BACK TO HOME
+        </a>
+
+    </div>
+
+</section>
+
+
+<script>
+
+    // Get order details
+
+    let product =
+        localStorage.getItem("product") || "Product";
+
+    let quantity =
+        localStorage.getItem("quantity") || 1;
+
+    let total =
+        Number(localStorage.getItem("total")) || 0;
+
+    let customerName =
+        localStorage.getItem("customerName") || "Customer";
+
+
+    // Create Order ID
+
+    let orderId =
+        "EM" + Math.floor(100000 + Math.random() * 900000);
+
+
+    // Display details
+
+    document.getElementById("orderId").innerText =
+        orderId;
+
+    document.getElementById("productName").innerText =
+        product;
+
+    document.getElementById("quantity").innerText =
+        quantity;
+
+    document.getElementById("total").innerText =
+        total.toLocaleString("en-IN");
+
+    document.getElementById("customerName").innerText =
+        customerName;
+
+</script>
+
+</body>
+
+</html>

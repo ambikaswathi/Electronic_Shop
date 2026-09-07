@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details - ElectroMart</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .details-section {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .details-section h1 {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .details-card {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .details-image {
+            width: 430px;
+            height: 330px;
+        }
+
+        .details-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .details-content {
+            text-align: left;
+        }
+
+        .details-content h2 {
+            font-size: 38px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .details-content h3 {
+            font-size: 30px;
+            color: #0879d1;
+            margin-bottom: 20px;
+        }
+
+        .details-content p {
+            font-size: 17px;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .quantity-box button {
+            width: 40px;
+            height: 40px;
+            font-size: 22px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #111;
+            color: white;
+        }
+
+        .quantity-box span {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .cart-btn {
+            padding: 15px 35px;
+            background: #0879d1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cart-btn:hover {
+            background: #055a9e;
+        }
+
+        @media (max-width: 768px) {
+
+            .details-card {
+                flex-direction: column;
+                gap: 30px;
+                padding: 25px;
+            }
+
+            .details-image {
+                width: 100%;
+                height: 280px;
+            }
+
+            .details-content {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<header>
+
+    <div class="logo">
+        ⚡ ELECTROMART
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="cart.html">Cart 🛒</a>
+    </nav>
+
+</header>
+
+
+<section class="details-section">
+
+    <h1>PRODUCT DETAILS</h1>
+
+    <div class="details-card">
+
+        <div class="details-image">
+
+            <img id="productImage" src="" alt="Product">
+
+        </div>
+
+
+        <div class="details-content">
+
+            <h2 id="productName"></h2>
+
+            <h3 id="productPrice"></h3>
+
+            <p id="productDescription"></p>
+
+            <p id="productProcessor"></p>
+
+            <p id="productRam"></p>
+
+            <p id="productStorage"></p>
+
+            <p id="productDisplay"></p>
+
+
+            <div class="quantity-box">
+
+                <b>Quantity:</b>
+
+                <button onclick="decreaseQuantity()">−</button>
+
+                <span id="quantity">1</span>
+
+                <button onclick="increaseQuantity()">+</button>
+
+            </div>
+
+
+            <button class="cart-btn" onclick="addToCart()">
+                ADD TO CART 🛒
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+const products = {
+
+    laptop: {
+        name: "Laptop",
+        price: 55000,
+        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853",
+        description: "High performance laptop suitable for students, office work, programming and entertainment.",
+        processor: "Processor: Intel Core i5",
+        ram: "RAM: 8 GB",
+        storage: "Storage: 512 GB SSD",
+        display: "Display: 15.6 inch Full HD"
+    },
+
+    mobile: {
+        name: "Smartphone",
+        price: 25000,
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9",
+        description: "Latest smartphone with powerful performance and modern features.",
+        processor: "Processor: Octa Core",
+        ram: "RAM: 8 GB",
+        storage: "Storage: 128 GB",
+        display: "Display: 6.5 inch Full HD"
+    },
+
+    headphone: {
+        name: "Headphones",
+        price: 2500,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+        description: "High quality headphones with clear sound and comfortable design.",
+        processor: "Type: Wireless",
+        ram: "Battery: 30 Hours",
+        storage: "Bluetooth: 5.3",
+        display: "Feature: Noise Cancellation"
+    },
+
+    smartwatch: {
+        name: "Smart Watch",
+        price: 4500,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+        description: "Modern smartwatch with fitness tracking and smart features.",
+        processor: "Display: AMOLED",
+        ram: "Battery: 7 Days",
+        storage: "Connectivity: Bluetooth",
+        display: "Feature: Fitness Tracking"
+    },
+
+    tablet: {
+        name: "Tablet",
+        price: 18000,
+        image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0",
+        description: "Portable tablet suitable for study, entertainment and daily use.",
+        processor: "Processor: Octa Core",
+        ram: "RAM: 6 GB",
+        storage: "Storage: 128 GB",
+        display: "Display: 10.5 inch"
+    },
+
+    camera: {
+        name: "Digital Camera",
+        price: 35000,
+        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32",
+        description: "High quality digital camera for capturing beautiful moments.",
+        processor: "Type: Digital Camera",
+        ram: "Resolution: 24 MP",
+        storage: "Memory: 128 GB Support",
+        display: "Display: 3 inch LCD"
+    }
+
+};
+
+
+const urlParams = new URLSearchParams(window.location.search);
+
+const productId = urlParams.get("id") || "laptop";
+
+const product = products[productId];
+
+
+document.getElementById("productImage").src =
+    product.image;
+
+document.getElementById("productName").innerText =
+    product.name;
+
+document.getElementById("productPrice").innerText =
+    "₹" + product.price.toLocaleString("en-IN");
+
+document.getElementById("productDescription").innerText =
+    product.description;
+
+document.getElementById("productProcessor").innerText =
+    product.processor;
+
+document.getElementById("productRam").innerText =
+    product.ram;
+
+document.getElementById("productStorage").innerText =
+    product.storage;
+
+document.getElementById("productDisplay").innerText =
+    product.display;
+
+
+let quantity = 1;
+
+
+function increaseQuantity() {
+
+    quantity++;
+
+    document.getElementById("quantity").innerText =
+        quantity;
+
+}
+
+
+function decreaseQuantity() {
+
+    if (quantity > 1) {
+
+        quantity--;
+
+        document.getElementById("quantity").innerText =
+            quantity;
+
+    }
+
+}
+
+
+function addToCart() {
+
+    localStorage.setItem(
+        "product",
+        product.name
+    );
+
+    localStorage.setItem(
+        "price",
+        product.price
+    );
+
+    localStorage.setItem(
+        "quantity",
+        quantity
+    );
+
+    localStorage.setItem(
+        "image",
+        product.image
+    );
+
+    window.location.href = "cart.html";
+
+}
+
+</script>
+
+</body>
+</html>
